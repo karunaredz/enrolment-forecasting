@@ -1,0 +1,40 @@
+[project]
+name = "enrolment-forecasting"
+version = "0.1.0"
+description = "Coherent, backtested forecasts of New Zealand tertiary enrolments and EFTS, with calibrated intervals"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Karuna Reddy" }]
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "pandas>=2.2,<3",
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "statsmodels>=0.14.2",
+    "openpyxl>=3.1",
+    "matplotlib>=3.8",
+    "joblib>=1.3",
+]
+
+[project.scripts]
+efc = "enrolfc.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/enrolfc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
